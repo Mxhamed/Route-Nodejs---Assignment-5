@@ -79,8 +79,8 @@ SELECT
   p.product_id,
   p.product_name,
   COALESCE(SUM(s.quantity_sold), 0) AS total_quantity_sold
-FROM products p
-LEFT JOIN sales s ON p.product_id = s.product_id
+FROM Products p
+LEFT JOIN Sales s ON p.product_id = s.product_id
 GROUP BY p.product_id, p.product_name;
 
 -- Task 10
@@ -88,10 +88,10 @@ SELECT
   product_id,
   product_name,
   stock_quantity
-FROM products
+FROM Products
 WHERE stock_quantity = (
   SELECT MAX(stock_quantity)
-  FROM products
+  FROM Products
 );
 
 -- Alternative Using ORDER BY and LIMIT:
@@ -99,7 +99,7 @@ SELECT
   product_id,
   product_name,
   stock_quantity
-FROM products
+FROM Products
 ORDER BY stock_quantity DESC
 LIMIT 1;
 
@@ -108,7 +108,7 @@ SELECT
   supplier_id,
   supplier_name,
   contact_number
-FROM suppliers
+FROM Suppliers
 WHERE supplier_name LIKE 'F%';
 
 -- Task 12
@@ -117,8 +117,8 @@ SELECT
   p.product_name,
   p.price,
   p.stock_quantity
-FROM products p
-LEFT JOIN sales s ON p.product_id = s.product_id
+FROM Products p
+LEFT JOIN Sales s ON p.product_id = s.product_id
 WHERE s.sale_id IS NULL;
 
 -- Task 13
@@ -127,5 +127,5 @@ SELECT
   p.product_name,
   s.quantity_sold,
   s.sale_date
-FROM sales s
-INNER JOIN products p ON s.product_id = p.product_id;
+FROM Sales s
+INNER JOIN Products p ON s.product_id = p.product_id;
