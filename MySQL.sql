@@ -1,32 +1,32 @@
 -- Task 1
 -- Create Suppliers Table
 CREATE TABLE Suppliers (
-    supplier_id INT AUTO_INCREMENT PRIMARY KEY,
-    supplier_name TEXT NOT NULL,
-    contact_number TEXT
+  supplier_id INT AUTO_INCREMENT PRIMARY KEY,
+  supplier_name TEXT NOT NULL,
+  contact_number TEXT
 );
 
 -- Create Products Table
 CREATE TABLE Products (
-    product_id INT AUTO_INCREMENT PRIMARY KEY,
-    product_name TEXT NOT NULL,
-    price DECIMAL(10, 2) NOT NULL,
-    stock_quantity INT NOT NULL DEFAULT 0,
-    supplier_id INT,
-    FOREIGN KEY (supplier_id) REFERENCES suppliers(supplier_id)
-        ON DELETE SET NULL
-        ON UPDATE CASCADE
+  product_id INT AUTO_INCREMENT PRIMARY KEY,
+  product_name TEXT NOT NULL,
+  price DECIMAL(10, 2) NOT NULL,
+  stock_quantity INT NOT NULL DEFAULT 0,
+  supplier_id INT,
+  FOREIGN KEY (supplier_id) REFERENCES suppliers(supplier_id)
+    ON DELETE SET NULL
+    ON UPDATE CASCADE
 );
 
 -- Create Sales Table
 CREATE TABLE Sales (
-    sale_id INT AUTO_INCREMENT PRIMARY KEY,
-    product_id INT NOT NULL,
-    quantity_sold INT NOT NULL,
-    sale_date DATE NOT NULL,
-    FOREIGN KEY (product_id) REFERENCES products(product_id)
-        ON DELETE RESTRICT
-        ON UPDATE CASCADE
+  sale_id INT AUTO_INCREMENT PRIMARY KEY,
+  product_id INT NOT NULL,
+  quantity_sold INT NOT NULL,
+  sale_date DATE NOT NULL,
+  FOREIGN KEY (product_id) REFERENCES products(product_id)
+    ON DELETE RESTRICT
+    ON UPDATE CASCADE
 );
 
 -- Task 2
